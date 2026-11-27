@@ -15,19 +15,35 @@ By parsing the official Typst documentation PDF deterministically (no LLM extrac
 
 ### Benchmarks
 
-Measured across **10 real Typst 0.15.1 tasks** (parameter completeness, inverse type-system enumeration, multi-hop cross-references, and narrative search controls) against standard overlapping-chunk BM25 RAG (`3,188` 1000-char chunks) and raw PyMuPDF PDF scanning:
+Evaluated across **12 balanced Typst 0.15.1 tasks** (4 categories × 3 tasks) comparing overlapping-chunk RAG baselines (`3,188` 1,000-char chunks using Okapi BM25, `BAAI/bge-small-en-v1.5` dense embeddings, and Hybrid RRF `k=60`), raw PyMuPDF PDF scanning, and both **non-oracle Auto-Routed** and **Oracle** `Graph + MCP` calls on **SQLite** and live **Neo4j**:
 
 | Method | Avg Recall | 100% Recall Tasks | Avg Context Tokens | Recall / 1K Tokens | Median Latency |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Chunk BM25 (Top-5)** | 44.5% | 2/10 | 829 | 55.9 | 5.69 ms |
-| **Chunk BM25 (Top-15)** | 63.5% | 3/10 | 2,539 | 25.3 | 5.72 ms |
-| **Raw PDF Scan (PyMuPDF)** | 47.0% | 2/10 | 4,156 | 11.8 | 6.88 ms |
-| **Graph + MCP (SQLite)** | **100.0%** | **10/10** | **1,792** | **74.2** | **4.82 ms** |
+| **Chunk BM25 (Top-5)** | 45.2% | 2/12 | 831 | 56.5 | 5.87 ms |
+| **Chunk BM25 (Top-15)** | 66.8% | 4/12 | 2,582 | 26.2 | 6.02 ms |
+| **Dense Vector bge-small (Top-5)** | 55.7% | 4/12 | 604 | 88.9 | 5.28 ms |
+| **Dense Vector bge-small (Top-15)** | 69.7% | 6/12 | 1,761 | 45.0 | 5.21 ms |
+| **Hybrid BM25+Vector RRF (Top-5)** | 66.0% | 6/12 | 845 | 79.9 | 13.87 ms |
+| **Hybrid BM25+Vector RRF (Top-15)** | 72.4% | 6/12 | 2,378 | 31.1 | 12.97 ms |
+| **Raw PDF Scan (PyMuPDF)** | 42.0% | 2/12 | 4,156 | 10.6 | 7.53 ms |
+| **Graph + MCP Auto-Routed (SQLite)** | **98.6%** | **11/12** | 1,726 | **80.3** | 6.25 ms |
+| **Graph + MCP Oracle (SQLite)** | **100.0%** | **12/12** | 1,756 | 78.1 | **5.29 ms** |
+| **Graph + MCP Auto-Routed (Neo4j)** | **100.0%** | **12/12** | 1,964 | 71.4 | 16.69 ms |
+| **Graph + MCP Oracle (Neo4j)** | **100.0%** | **12/12** | 1,749 | 78.4 | 15.32 ms |
 
-- On **Symbol & Parameter Completeness** (`heading`, `text`) and **Type-System Enumeration** (`gradient` acceptors, `color` returners, `array` methods), Chunk BM25 Top-5 scores **17.0%–18.5%** recall and Top-15 scores **33.3%–34.9%**, while **Graph + MCP achieves 100.0%** with fewer tokens than Top-15.
-- On **Narrative / Conceptual Search** (e.g., *how `show` rules work*), BM25 is competitive (`88.9%–100.0%`), validating why `typst-mcp` uses **Hybrid GraphRAG** (FTS5/Neo4j Full-Text entry + deterministic graph traversal).
+- On **Symbol & Parameter Completeness** (`heading`, `#set text`, `#set page`) and **Type-System & Method Enumeration** (`gradient` acceptors, `color` returners, `array` methods), Top-5/Top-15 BM25, Dense Vector, and Hybrid RRF score **14.7%–55.1%** recall, whereas **Graph + MCP (Auto-Routed & Oracle) reaches 100.0%**.
+- On **Narrative / Conceptual Search** (*how `show` rules work*, `title` vs `h1`, `counter` paging), Hybrid RRF Top-5 and Top-15 chunk baselines reach **100.0%**, validating why `typst-mcp` pairs Full-Text Search with Graph Traversal.
 
-See full breakdown in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md) or reproduce locally with `uv run python benchmarks/run_benchmark.py`.
+<details>
+<summary>Methodology &amp; Limitations</summary>
+
+- **Non-Oracle vs. Oracle:** `Auto-Routed` runs a deterministic intent/entity router given only the raw question string (no task IDs); in live LLM usage, tool-selection accuracy depends on the calling model.
+- **Fact-Presence Metric:** Recall checks whether expected identifiers appear in returned context rather than compiling generated `.typ` files (generic tokens like `text` or `block` can occasionally inflate chunk-RAG scores).
+- **Query-Time Latency:** Warm median over 5 runs/task (includes query embedding for Dense/Hybrid and Bolt IPC/JVM round-trip for Neo4j).
+
+</details>
+
+See the full per-category and per-task report in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md), or reproduce locally with `uv sync --group bench && uv run python benchmarks/run_benchmark.py`.
 
 ---
 

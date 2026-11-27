@@ -1,160 +1,413 @@
 {
   "metadata": {
     "typst_version": "0.15.1",
-    "tasks": 10,
+    "tasks": 12,
     "runs_per_task": 5,
     "bm25_chunks": 3188,
     "chunk_size_chars": 1000,
     "chunk_overlap_chars": 200,
+    "dense_model": "BAAI/bge-small-en-v1.5",
     "pdf_included": "typst-documentation.pdf",
-    "neo4j_included": false
+    "neo4j_included": true
   },
   "summary": [
     {
       "method": "Chunk BM25 (Top-5)",
-      "avg_recall_pct": 44.5,
-      "perfect_tasks": "2/10",
-      "avg_tokens": 829,
-      "avg_recall_per_1k_tokens": 55.9,
-      "median_latency_ms": 5.69
+      "avg_recall_pct": 45.2,
+      "perfect_tasks": "2/12",
+      "avg_tokens": 831,
+      "avg_recall_per_1k_tokens": 56.5,
+      "median_latency_ms": 5.87
     },
     {
       "method": "Chunk BM25 (Top-15)",
-      "avg_recall_pct": 63.5,
-      "perfect_tasks": "3/10",
-      "avg_tokens": 2539,
-      "avg_recall_per_1k_tokens": 25.3,
-      "median_latency_ms": 5.72
+      "avg_recall_pct": 66.8,
+      "perfect_tasks": "4/12",
+      "avg_tokens": 2582,
+      "avg_recall_per_1k_tokens": 26.2,
+      "median_latency_ms": 6.02
     },
     {
-      "method": "Graph + MCP (SQLite)",
+      "method": "Dense Vector bge-small (Top-5)",
+      "avg_recall_pct": 55.7,
+      "perfect_tasks": "4/12",
+      "avg_tokens": 604,
+      "avg_recall_per_1k_tokens": 88.9,
+      "median_latency_ms": 5.28
+    },
+    {
+      "method": "Dense Vector bge-small (Top-15)",
+      "avg_recall_pct": 69.7,
+      "perfect_tasks": "6/12",
+      "avg_tokens": 1761,
+      "avg_recall_per_1k_tokens": 45.0,
+      "median_latency_ms": 5.21
+    },
+    {
+      "method": "Hybrid BM25+Vector RRF (Top-5)",
+      "avg_recall_pct": 66.0,
+      "perfect_tasks": "6/12",
+      "avg_tokens": 845,
+      "avg_recall_per_1k_tokens": 79.9,
+      "median_latency_ms": 13.87
+    },
+    {
+      "method": "Hybrid BM25+Vector RRF (Top-15)",
+      "avg_recall_pct": 72.4,
+      "perfect_tasks": "6/12",
+      "avg_tokens": 2378,
+      "avg_recall_per_1k_tokens": 31.1,
+      "median_latency_ms": 12.97
+    },
+    {
+      "method": "Graph + MCP Auto-Routed (SQLite)",
+      "avg_recall_pct": 98.6,
+      "perfect_tasks": "11/12",
+      "avg_tokens": 1726,
+      "avg_recall_per_1k_tokens": 80.3,
+      "median_latency_ms": 6.25
+    },
+    {
+      "method": "Graph + MCP Oracle (SQLite)",
       "avg_recall_pct": 100.0,
-      "perfect_tasks": "10/10",
-      "avg_tokens": 1792,
-      "avg_recall_per_1k_tokens": 74.2,
-      "median_latency_ms": 4.82
+      "perfect_tasks": "12/12",
+      "avg_tokens": 1756,
+      "avg_recall_per_1k_tokens": 78.1,
+      "median_latency_ms": 5.29
+    },
+    {
+      "method": "Graph + MCP Auto-Routed (Neo4j)",
+      "avg_recall_pct": 100.0,
+      "perfect_tasks": "12/12",
+      "avg_tokens": 1964,
+      "avg_recall_per_1k_tokens": 71.4,
+      "median_latency_ms": 16.69
+    },
+    {
+      "method": "Graph + MCP Oracle (Neo4j)",
+      "avg_recall_pct": 100.0,
+      "perfect_tasks": "12/12",
+      "avg_tokens": 1749,
+      "avg_recall_per_1k_tokens": 78.4,
+      "median_latency_ms": 15.32
     },
     {
       "method": "Raw PDF Scan (PyMuPDF)",
-      "avg_recall_pct": 47.0,
-      "perfect_tasks": "2/10",
+      "avg_recall_pct": 42.0,
+      "perfect_tasks": "2/12",
       "avg_tokens": 4156,
-      "avg_recall_per_1k_tokens": 11.8,
-      "median_latency_ms": 6.88
+      "avg_recall_per_1k_tokens": 10.6,
+      "median_latency_ms": 7.53
     }
   ],
   "category_summary": [
     {
       "category": "Symbol & Parameter Completeness",
       "method": "Chunk BM25 (Top-5)",
-      "avg_recall_pct": 18.5,
-      "avg_tokens": 840,
-      "median_latency_ms": 8.12
+      "avg_recall_pct": 25.7,
+      "avg_tokens": 870,
+      "median_latency_ms": 7.8
     },
     {
       "category": "Symbol & Parameter Completeness",
       "method": "Chunk BM25 (Top-15)",
-      "avg_recall_pct": 33.3,
-      "avg_tokens": 2602,
-      "median_latency_ms": 8.13
+      "avg_recall_pct": 44.4,
+      "avg_tokens": 2759,
+      "median_latency_ms": 7.72
     },
     {
       "category": "Symbol & Parameter Completeness",
-      "method": "Graph + MCP (SQLite)",
+      "method": "Dense Vector bge-small (Top-5)",
+      "avg_recall_pct": 42.5,
+      "avg_tokens": 514,
+      "median_latency_ms": 5.46
+    },
+    {
+      "category": "Symbol & Parameter Completeness",
+      "method": "Dense Vector bge-small (Top-15)",
+      "avg_recall_pct": 48.4,
+      "avg_tokens": 1573,
+      "median_latency_ms": 5.68
+    },
+    {
+      "category": "Symbol & Parameter Completeness",
+      "method": "Hybrid BM25+Vector RRF (Top-5)",
+      "avg_recall_pct": 50.6,
+      "avg_tokens": 1003,
+      "median_latency_ms": 15.24
+    },
+    {
+      "category": "Symbol & Parameter Completeness",
+      "method": "Hybrid BM25+Vector RRF (Top-15)",
+      "avg_recall_pct": 55.1,
+      "avg_tokens": 2243,
+      "median_latency_ms": 16.81
+    },
+    {
+      "category": "Symbol & Parameter Completeness",
+      "method": "Graph + MCP Auto-Routed (SQLite)",
       "avg_recall_pct": 100.0,
-      "avg_tokens": 1817,
-      "median_latency_ms": 4.46
+      "avg_tokens": 1509,
+      "median_latency_ms": 4.91
+    },
+    {
+      "category": "Symbol & Parameter Completeness",
+      "method": "Graph + MCP Oracle (SQLite)",
+      "avg_recall_pct": 100.0,
+      "avg_tokens": 1425,
+      "median_latency_ms": 4.17
+    },
+    {
+      "category": "Symbol & Parameter Completeness",
+      "method": "Graph + MCP Auto-Routed (Neo4j)",
+      "avg_recall_pct": 100.0,
+      "avg_tokens": 1506,
+      "median_latency_ms": 8.85
+    },
+    {
+      "category": "Symbol & Parameter Completeness",
+      "method": "Graph + MCP Oracle (Neo4j)",
+      "avg_recall_pct": 100.0,
+      "avg_tokens": 1420,
+      "median_latency_ms": 8.2
     },
     {
       "category": "Symbol & Parameter Completeness",
       "method": "Raw PDF Scan (PyMuPDF)",
-      "avg_recall_pct": 25.9,
-      "avg_tokens": 4304,
-      "median_latency_ms": 8.41
+      "avg_recall_pct": 23.9,
+      "avg_tokens": 4066,
+      "median_latency_ms": 8.75
     },
     {
       "category": "Type-System & Method Enumeration",
       "method": "Chunk BM25 (Top-5)",
       "avg_recall_pct": 17.0,
       "avg_tokens": 907,
-      "median_latency_ms": 5.66
+      "median_latency_ms": 6.07
     },
     {
       "category": "Type-System & Method Enumeration",
       "method": "Chunk BM25 (Top-15)",
       "avg_recall_pct": 34.9,
       "avg_tokens": 2565,
-      "median_latency_ms": 5.66
+      "median_latency_ms": 6.08
     },
     {
       "category": "Type-System & Method Enumeration",
-      "method": "Graph + MCP (SQLite)",
+      "method": "Dense Vector bge-small (Top-5)",
+      "avg_recall_pct": 14.7,
+      "avg_tokens": 536,
+      "median_latency_ms": 5.23
+    },
+    {
+      "category": "Type-System & Method Enumeration",
+      "method": "Dense Vector bge-small (Top-15)",
+      "avg_recall_pct": 35.9,
+      "avg_tokens": 1527,
+      "median_latency_ms": 5.22
+    },
+    {
+      "category": "Type-System & Method Enumeration",
+      "method": "Hybrid BM25+Vector RRF (Top-5)",
+      "avg_recall_pct": 24.5,
+      "avg_tokens": 767,
+      "median_latency_ms": 13.35
+    },
+    {
+      "category": "Type-System & Method Enumeration",
+      "method": "Hybrid BM25+Vector RRF (Top-15)",
+      "avg_recall_pct": 40.2,
+      "avg_tokens": 2343,
+      "median_latency_ms": 12.37
+    },
+    {
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP Auto-Routed (SQLite)",
+      "avg_recall_pct": 100.0,
+      "avg_tokens": 2226,
+      "median_latency_ms": 6.52
+    },
+    {
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP Oracle (SQLite)",
       "avg_recall_pct": 100.0,
       "avg_tokens": 2163,
-      "median_latency_ms": 4.68
+      "median_latency_ms": 5.43
+    },
+    {
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP Auto-Routed (Neo4j)",
+      "avg_recall_pct": 100.0,
+      "avg_tokens": 2225,
+      "median_latency_ms": 12.11
+    },
+    {
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP Oracle (Neo4j)",
+      "avg_recall_pct": 100.0,
+      "avg_tokens": 2161,
+      "median_latency_ms": 12.82
     },
     {
       "category": "Type-System & Method Enumeration",
       "method": "Raw PDF Scan (PyMuPDF)",
       "avg_recall_pct": 25.0,
       "avg_tokens": 4288,
-      "median_latency_ms": 5.84
+      "median_latency_ms": 6.1
     },
     {
       "category": "Multi-Hop Cross-References",
       "method": "Chunk BM25 (Top-5)",
-      "avg_recall_pct": 45.0,
-      "avg_tokens": 568,
-      "median_latency_ms": 5.33
+      "avg_recall_pct": 49.0,
+      "avg_tokens": 629,
+      "median_latency_ms": 5.15
     },
     {
       "category": "Multi-Hop Cross-References",
       "method": "Chunk BM25 (Top-15)",
-      "avg_recall_pct": 81.7,
-      "avg_tokens": 2248,
-      "median_latency_ms": 5.23
+      "avg_recall_pct": 87.8,
+      "avg_tokens": 2340,
+      "median_latency_ms": 5.47
     },
     {
       "category": "Multi-Hop Cross-References",
-      "method": "Graph + MCP (SQLite)",
+      "method": "Dense Vector bge-small (Top-5)",
+      "avg_recall_pct": 71.1,
+      "avg_tokens": 629,
+      "median_latency_ms": 5.09
+    },
+    {
+      "category": "Multi-Hop Cross-References",
+      "method": "Dense Vector bge-small (Top-15)",
+      "avg_recall_pct": 94.4,
+      "avg_tokens": 2000,
+      "median_latency_ms": 4.84
+    },
+    {
+      "category": "Multi-Hop Cross-References",
+      "method": "Hybrid BM25+Vector RRF (Top-5)",
+      "avg_recall_pct": 88.9,
+      "avg_tokens": 767,
+      "median_latency_ms": 12.04
+    },
+    {
+      "category": "Multi-Hop Cross-References",
+      "method": "Hybrid BM25+Vector RRF (Top-15)",
+      "avg_recall_pct": 94.4,
+      "avg_tokens": 2352,
+      "median_latency_ms": 11.8
+    },
+    {
+      "category": "Multi-Hop Cross-References",
+      "method": "Graph + MCP Auto-Routed (SQLite)",
       "avg_recall_pct": 100.0,
-      "avg_tokens": 1382,
-      "median_latency_ms": 4.65
+      "avg_tokens": 1759,
+      "median_latency_ms": 5.15
+    },
+    {
+      "category": "Multi-Hop Cross-References",
+      "method": "Graph + MCP Oracle (SQLite)",
+      "avg_recall_pct": 100.0,
+      "avg_tokens": 1759,
+      "median_latency_ms": 5.18
+    },
+    {
+      "category": "Multi-Hop Cross-References",
+      "method": "Graph + MCP Auto-Routed (Neo4j)",
+      "avg_recall_pct": 100.0,
+      "avg_tokens": 1753,
+      "median_latency_ms": 18.12
+    },
+    {
+      "category": "Multi-Hop Cross-References",
+      "method": "Graph + MCP Oracle (Neo4j)",
+      "avg_recall_pct": 100.0,
+      "avg_tokens": 1753,
+      "median_latency_ms": 17.07
     },
     {
       "category": "Multi-Hop Cross-References",
       "method": "Raw PDF Scan (PyMuPDF)",
-      "avg_recall_pct": 38.4,
-      "avg_tokens": 4358,
-      "median_latency_ms": 6.17
+      "avg_recall_pct": 30.3,
+      "avg_tokens": 4480,
+      "median_latency_ms": 6.99
     },
     {
       "category": "Narrative / Conceptual Search",
       "method": "Chunk BM25 (Top-5)",
       "avg_recall_pct": 88.9,
       "avg_tokens": 919,
-      "median_latency_ms": 6.46
+      "median_latency_ms": 4.95
     },
     {
       "category": "Narrative / Conceptual Search",
       "method": "Chunk BM25 (Top-15)",
       "avg_recall_pct": 100.0,
       "avg_tokens": 2664,
-      "median_latency_ms": 6.47
+      "median_latency_ms": 5.88
     },
     {
       "category": "Narrative / Conceptual Search",
-      "method": "Graph + MCP (SQLite)",
+      "method": "Dense Vector bge-small (Top-5)",
+      "avg_recall_pct": 94.4,
+      "avg_tokens": 735,
+      "median_latency_ms": 4.37
+    },
+    {
+      "category": "Narrative / Conceptual Search",
+      "method": "Dense Vector bge-small (Top-15)",
+      "avg_recall_pct": 100.0,
+      "avg_tokens": 1945,
+      "median_latency_ms": 4.66
+    },
+    {
+      "category": "Narrative / Conceptual Search",
+      "method": "Hybrid BM25+Vector RRF (Top-5)",
+      "avg_recall_pct": 100.0,
+      "avg_tokens": 842,
+      "median_latency_ms": 12.8
+    },
+    {
+      "category": "Narrative / Conceptual Search",
+      "method": "Hybrid BM25+Vector RRF (Top-15)",
+      "avg_recall_pct": 100.0,
+      "avg_tokens": 2576,
+      "median_latency_ms": 13.58
+    },
+    {
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP Auto-Routed (SQLite)",
+      "avg_recall_pct": 94.4,
+      "avg_tokens": 1408,
+      "median_latency_ms": 17.61
+    },
+    {
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP Oracle (SQLite)",
       "avg_recall_pct": 100.0,
       "avg_tokens": 1677,
-      "median_latency_ms": 9.33
+      "median_latency_ms": 9.02
+    },
+    {
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP Auto-Routed (Neo4j)",
+      "avg_recall_pct": 100.0,
+      "avg_tokens": 2373,
+      "median_latency_ms": 47.39
+    },
+    {
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP Oracle (Neo4j)",
+      "avg_recall_pct": 100.0,
+      "avg_tokens": 1662,
+      "median_latency_ms": 15.48
     },
     {
       "category": "Narrative / Conceptual Search",
       "method": "Raw PDF Scan (PyMuPDF)",
       "avg_recall_pct": 88.9,
       "avg_tokens": 3790,
-      "median_latency_ms": 7.52
+      "median_latency_ms": 8.23
     }
   ],
   "per_task": [
@@ -162,7 +415,7 @@
       "task_id": "T1",
       "category": "Symbol & Parameter Completeness",
       "method": "Chunk BM25 (Top-5)",
-      "latency_ms": 7.94,
+      "latency_ms": 7.8,
       "matched": 2,
       "total": 9,
       "recall_pct": 22.2,
@@ -182,7 +435,7 @@
       "task_id": "T1",
       "category": "Symbol & Parameter Completeness",
       "method": "Chunk BM25 (Top-15)",
-      "latency_ms": 7.86,
+      "latency_ms": 7.72,
       "matched": 4,
       "total": 9,
       "recall_pct": 44.4,
@@ -199,8 +452,68 @@
     {
       "task_id": "T1",
       "category": "Symbol & Parameter Completeness",
-      "method": "Graph + MCP (SQLite)",
-      "latency_ms": 5.14,
+      "method": "Dense Vector bge-small (Top-5)",
+      "latency_ms": 5.46,
+      "matched": 9,
+      "total": 9,
+      "recall_pct": 100.0,
+      "tokens_est": 832,
+      "recall_per_1k_tokens": 120.2,
+      "missed": []
+    },
+    {
+      "task_id": "T1",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Dense Vector bge-small (Top-15)",
+      "latency_ms": 5.68,
+      "matched": 9,
+      "total": 9,
+      "recall_pct": 100.0,
+      "tokens_est": 1916,
+      "recall_per_1k_tokens": 52.2,
+      "missed": []
+    },
+    {
+      "task_id": "T1",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Hybrid BM25+Vector RRF (Top-5)",
+      "latency_ms": 15.24,
+      "matched": 9,
+      "total": 9,
+      "recall_pct": 100.0,
+      "tokens_est": 1068,
+      "recall_per_1k_tokens": 93.6,
+      "missed": []
+    },
+    {
+      "task_id": "T1",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Hybrid BM25+Vector RRF (Top-15)",
+      "latency_ms": 16.81,
+      "matched": 9,
+      "total": 9,
+      "recall_pct": 100.0,
+      "tokens_est": 2502,
+      "recall_per_1k_tokens": 40.0,
+      "missed": []
+    },
+    {
+      "task_id": "T1",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Graph + MCP Auto-Routed (SQLite)",
+      "latency_ms": 7.2,
+      "matched": 9,
+      "total": 9,
+      "recall_pct": 100.0,
+      "tokens_est": 2274,
+      "recall_per_1k_tokens": 44.0,
+      "missed": []
+    },
+    {
+      "task_id": "T1",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Graph + MCP Oracle (SQLite)",
+      "latency_ms": 5.47,
       "matched": 9,
       "total": 9,
       "recall_pct": 100.0,
@@ -211,8 +524,32 @@
     {
       "task_id": "T1",
       "category": "Symbol & Parameter Completeness",
+      "method": "Graph + MCP Auto-Routed (Neo4j)",
+      "latency_ms": 23.01,
+      "matched": 9,
+      "total": 9,
+      "recall_pct": 100.0,
+      "tokens_est": 2263,
+      "recall_per_1k_tokens": 44.2,
+      "missed": []
+    },
+    {
+      "task_id": "T1",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Graph + MCP Oracle (Neo4j)",
+      "latency_ms": 19.36,
+      "matched": 9,
+      "total": 9,
+      "recall_pct": 100.0,
+      "tokens_est": 2006,
+      "recall_per_1k_tokens": 49.9,
+      "missed": []
+    },
+    {
+      "task_id": "T1",
+      "category": "Symbol & Parameter Completeness",
       "method": "Raw PDF Scan (PyMuPDF)",
-      "latency_ms": 8.39,
+      "latency_ms": 8.4,
       "matched": 3,
       "total": 9,
       "recall_pct": 33.3,
@@ -231,7 +568,7 @@
       "task_id": "T2",
       "category": "Symbol & Parameter Completeness",
       "method": "Chunk BM25 (Top-5)",
-      "latency_ms": 8.29,
+      "latency_ms": 8.88,
       "matched": 4,
       "total": 27,
       "recall_pct": 14.8,
@@ -267,7 +604,7 @@
       "task_id": "T2",
       "category": "Symbol & Parameter Completeness",
       "method": "Chunk BM25 (Top-15)",
-      "latency_ms": 8.41,
+      "latency_ms": 8.5,
       "matched": 6,
       "total": 27,
       "recall_pct": 22.2,
@@ -300,8 +637,187 @@
     {
       "task_id": "T2",
       "category": "Symbol & Parameter Completeness",
-      "method": "Graph + MCP (SQLite)",
-      "latency_ms": 3.79,
+      "method": "Dense Vector bge-small (Top-5)",
+      "latency_ms": 5.7,
+      "matched": 2,
+      "total": 27,
+      "recall_pct": 7.4,
+      "tokens_est": 325,
+      "recall_per_1k_tokens": 22.8,
+      "missed": [
+        "fallback",
+        "weight",
+        "stretch",
+        "size",
+        "fill",
+        "stroke",
+        "tracking",
+        "spacing",
+        "baseline",
+        "overhang",
+        "lang",
+        "region",
+        "script",
+        "dir",
+        "hyphenate",
+        "kerning",
+        "alternates",
+        "stylistic-set",
+        "ligatures",
+        "number-type",
+        "number-width",
+        "slashed-zero",
+        "fractions",
+        "features",
+        "variations"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Dense Vector bge-small (Top-15)",
+      "latency_ms": 5.85,
+      "matched": 5,
+      "total": 27,
+      "recall_pct": 18.5,
+      "tokens_est": 1379,
+      "recall_per_1k_tokens": 13.4,
+      "missed": [
+        "fallback",
+        "weight",
+        "stretch",
+        "fill",
+        "stroke",
+        "tracking",
+        "baseline",
+        "overhang",
+        "lang",
+        "region",
+        "script",
+        "dir",
+        "hyphenate",
+        "kerning",
+        "alternates",
+        "ligatures",
+        "number-type",
+        "number-width",
+        "slashed-zero",
+        "fractions",
+        "features",
+        "variations"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Hybrid BM25+Vector RRF (Top-5)",
+      "latency_ms": 17.55,
+      "matched": 5,
+      "total": 27,
+      "recall_pct": 18.5,
+      "tokens_est": 992,
+      "recall_per_1k_tokens": 18.7,
+      "missed": [
+        "fallback",
+        "weight",
+        "stretch",
+        "fill",
+        "stroke",
+        "tracking",
+        "baseline",
+        "overhang",
+        "lang",
+        "region",
+        "script",
+        "dir",
+        "hyphenate",
+        "kerning",
+        "alternates",
+        "ligatures",
+        "number-type",
+        "number-width",
+        "slashed-zero",
+        "fractions",
+        "features",
+        "variations"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Hybrid BM25+Vector RRF (Top-15)",
+      "latency_ms": 17.62,
+      "matched": 5,
+      "total": 27,
+      "recall_pct": 18.5,
+      "tokens_est": 2344,
+      "recall_per_1k_tokens": 7.9,
+      "missed": [
+        "fallback",
+        "weight",
+        "stretch",
+        "fill",
+        "stroke",
+        "tracking",
+        "baseline",
+        "overhang",
+        "lang",
+        "region",
+        "script",
+        "dir",
+        "hyphenate",
+        "kerning",
+        "alternates",
+        "ligatures",
+        "number-type",
+        "number-width",
+        "slashed-zero",
+        "fractions",
+        "features",
+        "variations"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Graph + MCP Auto-Routed (SQLite)",
+      "latency_ms": 4.91,
+      "matched": 27,
+      "total": 27,
+      "recall_pct": 100.0,
+      "tokens_est": 1612,
+      "recall_per_1k_tokens": 62.0,
+      "missed": []
+    },
+    {
+      "task_id": "T2",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Graph + MCP Oracle (SQLite)",
+      "latency_ms": 3.83,
+      "matched": 27,
+      "total": 27,
+      "recall_pct": 100.0,
+      "tokens_est": 1612,
+      "recall_per_1k_tokens": 62.0,
+      "missed": []
+    },
+    {
+      "task_id": "T2",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Graph + MCP Auto-Routed (Neo4j)",
+      "latency_ms": 8.85,
+      "matched": 27,
+      "total": 27,
+      "recall_pct": 100.0,
+      "tokens_est": 1612,
+      "recall_per_1k_tokens": 62.0,
+      "missed": []
+    },
+    {
+      "task_id": "T2",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Graph + MCP Oracle (Neo4j)",
+      "latency_ms": 8.2,
       "matched": 27,
       "total": 27,
       "recall_pct": 100.0,
@@ -313,7 +829,7 @@
       "task_id": "T2",
       "category": "Symbol & Parameter Completeness",
       "method": "Raw PDF Scan (PyMuPDF)",
-      "latency_ms": 8.43,
+      "latency_ms": 8.75,
       "matched": 5,
       "total": 27,
       "recall_pct": 18.5,
@@ -346,9 +862,215 @@
     },
     {
       "task_id": "T3",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Chunk BM25 (Top-5)",
+      "latency_ms": 6.89,
+      "matched": 6,
+      "total": 15,
+      "recall_pct": 40.0,
+      "tokens_est": 932,
+      "recall_per_1k_tokens": 42.9,
+      "missed": [
+        "flipped",
+        "margin",
+        "bleed",
+        "binding",
+        "fill",
+        "supplement",
+        "number-align",
+        "background",
+        "foreground"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Chunk BM25 (Top-15)",
+      "latency_ms": 7.01,
+      "matched": 10,
+      "total": 15,
+      "recall_pct": 66.7,
+      "tokens_est": 3074,
+      "recall_per_1k_tokens": 21.7,
+      "missed": [
+        "bleed",
+        "binding",
+        "number-align",
+        "background",
+        "foreground"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Dense Vector bge-small (Top-5)",
+      "latency_ms": 5.33,
+      "matched": 3,
+      "total": 15,
+      "recall_pct": 20.0,
+      "tokens_est": 384,
+      "recall_per_1k_tokens": 52.1,
+      "missed": [
+        "width",
+        "height",
+        "flipped",
+        "margin",
+        "bleed",
+        "binding",
+        "fill",
+        "number-align",
+        "header",
+        "footer",
+        "background",
+        "foreground"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Dense Vector bge-small (Top-15)",
+      "latency_ms": 5.32,
+      "matched": 4,
+      "total": 15,
+      "recall_pct": 26.7,
+      "tokens_est": 1425,
+      "recall_per_1k_tokens": 18.7,
+      "missed": [
+        "width",
+        "flipped",
+        "margin",
+        "bleed",
+        "binding",
+        "fill",
+        "number-align",
+        "header",
+        "footer",
+        "background",
+        "foreground"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Hybrid BM25+Vector RRF (Top-5)",
+      "latency_ms": 14.9,
+      "matched": 5,
+      "total": 15,
+      "recall_pct": 33.3,
+      "tokens_est": 950,
+      "recall_per_1k_tokens": 35.1,
+      "missed": [
+        "flipped",
+        "margin",
+        "bleed",
+        "binding",
+        "fill",
+        "number-align",
+        "header",
+        "footer",
+        "background",
+        "foreground"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Hybrid BM25+Vector RRF (Top-15)",
+      "latency_ms": 15.25,
+      "matched": 7,
+      "total": 15,
+      "recall_pct": 46.7,
+      "tokens_est": 1883,
+      "recall_per_1k_tokens": 24.8,
+      "missed": [
+        "flipped",
+        "margin",
+        "bleed",
+        "binding",
+        "fill",
+        "number-align",
+        "background",
+        "foreground"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Graph + MCP Auto-Routed (SQLite)",
+      "latency_ms": 4.35,
+      "matched": 15,
+      "total": 15,
+      "recall_pct": 100.0,
+      "tokens_est": 642,
+      "recall_per_1k_tokens": 155.8,
+      "missed": []
+    },
+    {
+      "task_id": "T3",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Graph + MCP Oracle (SQLite)",
+      "latency_ms": 4.17,
+      "matched": 15,
+      "total": 15,
+      "recall_pct": 100.0,
+      "tokens_est": 642,
+      "recall_per_1k_tokens": 155.8,
+      "missed": []
+    },
+    {
+      "task_id": "T3",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Graph + MCP Auto-Routed (Neo4j)",
+      "latency_ms": 6.92,
+      "matched": 15,
+      "total": 15,
+      "recall_pct": 100.0,
+      "tokens_est": 642,
+      "recall_per_1k_tokens": 155.8,
+      "missed": []
+    },
+    {
+      "task_id": "T3",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Graph + MCP Oracle (Neo4j)",
+      "latency_ms": 7.58,
+      "matched": 15,
+      "total": 15,
+      "recall_pct": 100.0,
+      "tokens_est": 642,
+      "recall_per_1k_tokens": 155.8,
+      "missed": []
+    },
+    {
+      "task_id": "T3",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Raw PDF Scan (PyMuPDF)",
+      "latency_ms": 8.86,
+      "matched": 3,
+      "total": 15,
+      "recall_pct": 20.0,
+      "tokens_est": 3591,
+      "recall_per_1k_tokens": 5.6,
+      "missed": [
+        "width",
+        "height",
+        "flipped",
+        "margin",
+        "bleed",
+        "binding",
+        "fill",
+        "supplement",
+        "number-align",
+        "header",
+        "background",
+        "foreground"
+      ]
+    },
+    {
+      "task_id": "T4",
       "category": "Type-System & Method Enumeration",
       "method": "Chunk BM25 (Top-5)",
-      "latency_ms": 5.46,
+      "latency_ms": 6.16,
       "matched": 2,
       "total": 14,
       "recall_pct": 14.3,
@@ -370,10 +1092,10 @@
       ]
     },
     {
-      "task_id": "T3",
+      "task_id": "T4",
       "category": "Type-System & Method Enumeration",
       "method": "Chunk BM25 (Top-15)",
-      "latency_ms": 5.66,
+      "latency_ms": 5.96,
       "matched": 6,
       "total": 14,
       "recall_pct": 42.9,
@@ -391,10 +1113,102 @@
       ]
     },
     {
-      "task_id": "T3",
+      "task_id": "T4",
       "category": "Type-System & Method Enumeration",
-      "method": "Graph + MCP (SQLite)",
-      "latency_ms": 4.68,
+      "method": "Dense Vector bge-small (Top-5)",
+      "latency_ms": 5.23,
+      "matched": 3,
+      "total": 14,
+      "recall_pct": 21.4,
+      "tokens_est": 632,
+      "recall_per_1k_tokens": 33.9,
+      "missed": [
+        "block",
+        "box",
+        "circle",
+        "curve",
+        "ellipse",
+        "grid",
+        "highlight",
+        "page",
+        "polygon",
+        "square",
+        "table"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "category": "Type-System & Method Enumeration",
+      "method": "Dense Vector bge-small (Top-15)",
+      "latency_ms": 5.22,
+      "matched": 5,
+      "total": 14,
+      "recall_pct": 35.7,
+      "tokens_est": 1552,
+      "recall_per_1k_tokens": 23.0,
+      "missed": [
+        "block",
+        "circle",
+        "curve",
+        "ellipse",
+        "grid",
+        "highlight",
+        "page",
+        "polygon",
+        "table"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "category": "Type-System & Method Enumeration",
+      "method": "Hybrid BM25+Vector RRF (Top-5)",
+      "latency_ms": 14.45,
+      "matched": 2,
+      "total": 14,
+      "recall_pct": 14.3,
+      "tokens_est": 555,
+      "recall_per_1k_tokens": 25.7,
+      "missed": [
+        "block",
+        "box",
+        "circle",
+        "curve",
+        "ellipse",
+        "grid",
+        "highlight",
+        "line",
+        "page",
+        "polygon",
+        "square",
+        "table"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "category": "Type-System & Method Enumeration",
+      "method": "Hybrid BM25+Vector RRF (Top-15)",
+      "latency_ms": 14.81,
+      "matched": 6,
+      "total": 14,
+      "recall_pct": 42.9,
+      "tokens_est": 2484,
+      "recall_per_1k_tokens": 17.3,
+      "missed": [
+        "block",
+        "box",
+        "curve",
+        "ellipse",
+        "grid",
+        "highlight",
+        "polygon",
+        "table"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP Auto-Routed (SQLite)",
+      "latency_ms": 5.6,
       "matched": 14,
       "total": 14,
       "recall_pct": 100.0,
@@ -403,10 +1217,46 @@
       "missed": []
     },
     {
-      "task_id": "T3",
+      "task_id": "T4",
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP Oracle (SQLite)",
+      "latency_ms": 5.43,
+      "matched": 14,
+      "total": 14,
+      "recall_pct": 100.0,
+      "tokens_est": 1776,
+      "recall_per_1k_tokens": 56.3,
+      "missed": []
+    },
+    {
+      "task_id": "T4",
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP Auto-Routed (Neo4j)",
+      "latency_ms": 12.11,
+      "matched": 14,
+      "total": 14,
+      "recall_pct": 100.0,
+      "tokens_est": 1792,
+      "recall_per_1k_tokens": 55.8,
+      "missed": []
+    },
+    {
+      "task_id": "T4",
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP Oracle (Neo4j)",
+      "latency_ms": 12.82,
+      "matched": 14,
+      "total": 14,
+      "recall_pct": 100.0,
+      "tokens_est": 1792,
+      "recall_per_1k_tokens": 55.8,
+      "missed": []
+    },
+    {
+      "task_id": "T4",
       "category": "Type-System & Method Enumeration",
       "method": "Raw PDF Scan (PyMuPDF)",
-      "latency_ms": 5.84,
+      "latency_ms": 6.1,
       "matched": 5,
       "total": 14,
       "recall_pct": 35.7,
@@ -425,10 +1275,10 @@
       ]
     },
     {
-      "task_id": "T4",
+      "task_id": "T5",
       "category": "Type-System & Method Enumeration",
       "method": "Chunk BM25 (Top-5)",
-      "latency_ms": 5.66,
+      "latency_ms": 6.07,
       "matched": 2,
       "total": 17,
       "recall_pct": 11.8,
@@ -453,10 +1303,10 @@
       ]
     },
     {
-      "task_id": "T4",
+      "task_id": "T5",
       "category": "Type-System & Method Enumeration",
       "method": "Chunk BM25 (Top-15)",
-      "latency_ms": 5.78,
+      "latency_ms": 6.22,
       "matched": 2,
       "total": 17,
       "recall_pct": 11.8,
@@ -481,10 +1331,114 @@
       ]
     },
     {
-      "task_id": "T4",
+      "task_id": "T5",
       "category": "Type-System & Method Enumeration",
-      "method": "Graph + MCP (SQLite)",
-      "latency_ms": 3.97,
+      "method": "Dense Vector bge-small (Top-5)",
+      "latency_ms": 5.6,
+      "matched": 1,
+      "total": 17,
+      "recall_pct": 5.9,
+      "tokens_est": 654,
+      "recall_per_1k_tokens": 9.0,
+      "missed": [
+        "cmyk",
+        "hsl",
+        "hsv",
+        "linear-rgb",
+        "luma",
+        "mix",
+        "oklab",
+        "oklch",
+        "darken",
+        "desaturate",
+        "lighten",
+        "opacify",
+        "rotate",
+        "saturate",
+        "transparentize",
+        "sample"
+      ]
+    },
+    {
+      "task_id": "T5",
+      "category": "Type-System & Method Enumeration",
+      "method": "Dense Vector bge-small (Top-15)",
+      "latency_ms": 5.68,
+      "matched": 8,
+      "total": 17,
+      "recall_pct": 47.1,
+      "tokens_est": 2263,
+      "recall_per_1k_tokens": 20.8,
+      "missed": [
+        "mix",
+        "darken",
+        "desaturate",
+        "lighten",
+        "opacify",
+        "rotate",
+        "saturate",
+        "transparentize",
+        "sample"
+      ]
+    },
+    {
+      "task_id": "T5",
+      "category": "Type-System & Method Enumeration",
+      "method": "Hybrid BM25+Vector RRF (Top-5)",
+      "latency_ms": 13.35,
+      "matched": 3,
+      "total": 17,
+      "recall_pct": 17.6,
+      "tokens_est": 936,
+      "recall_per_1k_tokens": 18.9,
+      "missed": [
+        "hsl",
+        "hsv",
+        "linear-rgb",
+        "mix",
+        "oklab",
+        "oklch",
+        "darken",
+        "desaturate",
+        "lighten",
+        "opacify",
+        "rotate",
+        "saturate",
+        "transparentize",
+        "sample"
+      ]
+    },
+    {
+      "task_id": "T5",
+      "category": "Type-System & Method Enumeration",
+      "method": "Hybrid BM25+Vector RRF (Top-15)",
+      "latency_ms": 12.04,
+      "matched": 4,
+      "total": 17,
+      "recall_pct": 23.5,
+      "tokens_est": 2603,
+      "recall_per_1k_tokens": 9.0,
+      "missed": [
+        "hsl",
+        "hsv",
+        "linear-rgb",
+        "mix",
+        "oklab",
+        "darken",
+        "desaturate",
+        "lighten",
+        "opacify",
+        "rotate",
+        "saturate",
+        "transparentize",
+        "sample"
+      ]
+    },
+    {
+      "task_id": "T5",
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP Auto-Routed (SQLite)",
+      "latency_ms": 6.52,
       "matched": 17,
       "total": 17,
       "recall_pct": 100.0,
@@ -493,10 +1447,46 @@
       "missed": []
     },
     {
-      "task_id": "T4",
+      "task_id": "T5",
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP Oracle (SQLite)",
+      "latency_ms": 4.84,
+      "matched": 17,
+      "total": 17,
+      "recall_pct": 100.0,
+      "tokens_est": 1126,
+      "recall_per_1k_tokens": 88.8,
+      "missed": []
+    },
+    {
+      "task_id": "T5",
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP Auto-Routed (Neo4j)",
+      "latency_ms": 7.9,
+      "matched": 17,
+      "total": 17,
+      "recall_pct": 100.0,
+      "tokens_est": 1118,
+      "recall_per_1k_tokens": 89.4,
+      "missed": []
+    },
+    {
+      "task_id": "T5",
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP Oracle (Neo4j)",
+      "latency_ms": 7.9,
+      "matched": 17,
+      "total": 17,
+      "recall_pct": 100.0,
+      "tokens_est": 1118,
+      "recall_per_1k_tokens": 89.4,
+      "missed": []
+    },
+    {
+      "task_id": "T5",
       "category": "Type-System & Method Enumeration",
       "method": "Raw PDF Scan (PyMuPDF)",
-      "latency_ms": 5.66,
+      "latency_ms": 5.74,
       "matched": 1,
       "total": 17,
       "recall_pct": 5.9,
@@ -522,10 +1512,10 @@
       ]
     },
     {
-      "task_id": "T5",
+      "task_id": "T6",
       "category": "Type-System & Method Enumeration",
       "method": "Chunk BM25 (Top-5)",
-      "latency_ms": 5.69,
+      "latency_ms": 5.67,
       "matched": 6,
       "total": 24,
       "recall_pct": 25.0,
@@ -553,10 +1543,10 @@
       ]
     },
     {
-      "task_id": "T5",
+      "task_id": "T6",
       "category": "Type-System & Method Enumeration",
       "method": "Chunk BM25 (Top-15)",
-      "latency_ms": 5.56,
+      "latency_ms": 6.08,
       "matched": 12,
       "total": 24,
       "recall_pct": 50.0,
@@ -578,10 +1568,137 @@
       ]
     },
     {
-      "task_id": "T5",
+      "task_id": "T6",
       "category": "Type-System & Method Enumeration",
-      "method": "Graph + MCP (SQLite)",
-      "latency_ms": 5.86,
+      "method": "Dense Vector bge-small (Top-5)",
+      "latency_ms": 4.8,
+      "matched": 4,
+      "total": 24,
+      "recall_pct": 16.7,
+      "tokens_est": 323,
+      "recall_per_1k_tokens": 51.6,
+      "missed": [
+        "first",
+        "last",
+        "at",
+        "push",
+        "insert",
+        "remove",
+        "slice",
+        "contains",
+        "find",
+        "position",
+        "any",
+        "filter",
+        "map",
+        "enumerate",
+        "zip",
+        "fold",
+        "rev",
+        "flatten",
+        "sorted",
+        "dedup"
+      ]
+    },
+    {
+      "task_id": "T6",
+      "category": "Type-System & Method Enumeration",
+      "method": "Dense Vector bge-small (Top-15)",
+      "latency_ms": 5.0,
+      "matched": 6,
+      "total": 24,
+      "recall_pct": 25.0,
+      "tokens_est": 765,
+      "recall_per_1k_tokens": 32.7,
+      "missed": [
+        "first",
+        "last",
+        "at",
+        "push",
+        "insert",
+        "remove",
+        "slice",
+        "find",
+        "position",
+        "filter",
+        "map",
+        "enumerate",
+        "zip",
+        "fold",
+        "rev",
+        "flatten",
+        "sorted",
+        "dedup"
+      ]
+    },
+    {
+      "task_id": "T6",
+      "category": "Type-System & Method Enumeration",
+      "method": "Hybrid BM25+Vector RRF (Top-5)",
+      "latency_ms": 11.79,
+      "matched": 10,
+      "total": 24,
+      "recall_pct": 41.7,
+      "tokens_est": 810,
+      "recall_per_1k_tokens": 51.4,
+      "missed": [
+        "at",
+        "push",
+        "remove",
+        "contains",
+        "find",
+        "position",
+        "any",
+        "filter",
+        "enumerate",
+        "zip",
+        "fold",
+        "rev",
+        "sorted",
+        "dedup"
+      ]
+    },
+    {
+      "task_id": "T6",
+      "category": "Type-System & Method Enumeration",
+      "method": "Hybrid BM25+Vector RRF (Top-15)",
+      "latency_ms": 12.37,
+      "matched": 13,
+      "total": 24,
+      "recall_pct": 54.2,
+      "tokens_est": 1941,
+      "recall_per_1k_tokens": 27.9,
+      "missed": [
+        "remove",
+        "contains",
+        "find",
+        "position",
+        "filter",
+        "enumerate",
+        "zip",
+        "fold",
+        "rev",
+        "sorted",
+        "dedup"
+      ]
+    },
+    {
+      "task_id": "T6",
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP Auto-Routed (SQLite)",
+      "latency_ms": 7.12,
+      "matched": 24,
+      "total": 24,
+      "recall_pct": 100.0,
+      "tokens_est": 3777,
+      "recall_per_1k_tokens": 26.5,
+      "missed": []
+    },
+    {
+      "task_id": "T6",
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP Oracle (SQLite)",
+      "latency_ms": 6.06,
       "matched": 24,
       "total": 24,
       "recall_pct": 100.0,
@@ -590,10 +1707,34 @@
       "missed": []
     },
     {
-      "task_id": "T5",
+      "task_id": "T6",
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP Auto-Routed (Neo4j)",
+      "latency_ms": 21.06,
+      "matched": 24,
+      "total": 24,
+      "recall_pct": 100.0,
+      "tokens_est": 3765,
+      "recall_per_1k_tokens": 26.6,
+      "missed": []
+    },
+    {
+      "task_id": "T6",
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP Oracle (Neo4j)",
+      "latency_ms": 22.37,
+      "matched": 24,
+      "total": 24,
+      "recall_pct": 100.0,
+      "tokens_est": 3574,
+      "recall_per_1k_tokens": 28.0,
+      "missed": []
+    },
+    {
+      "task_id": "T6",
       "category": "Type-System & Method Enumeration",
       "method": "Raw PDF Scan (PyMuPDF)",
-      "latency_ms": 6.33,
+      "latency_ms": 6.72,
       "matched": 8,
       "total": 24,
       "recall_pct": 33.3,
@@ -619,10 +1760,10 @@
       ]
     },
     {
-      "task_id": "T6",
+      "task_id": "T7",
       "category": "Multi-Hop Cross-References",
       "method": "Chunk BM25 (Top-5)",
-      "latency_ms": 5.69,
+      "latency_ms": 5.15,
       "matched": 2,
       "total": 5,
       "recall_pct": 40.0,
@@ -635,10 +1776,10 @@
       ]
     },
     {
-      "task_id": "T6",
+      "task_id": "T7",
       "category": "Multi-Hop Cross-References",
       "method": "Chunk BM25 (Top-15)",
-      "latency_ms": 5.49,
+      "latency_ms": 5.47,
       "matched": 4,
       "total": 5,
       "recall_pct": 80.0,
@@ -649,10 +1790,60 @@
       ]
     },
     {
-      "task_id": "T6",
+      "task_id": "T7",
       "category": "Multi-Hop Cross-References",
-      "method": "Graph + MCP (SQLite)",
-      "latency_ms": 4.97,
+      "method": "Dense Vector bge-small (Top-5)",
+      "latency_ms": 5.09,
+      "matched": 4,
+      "total": 5,
+      "recall_pct": 80.0,
+      "tokens_est": 928,
+      "recall_per_1k_tokens": 86.2,
+      "missed": [
+        "block"
+      ]
+    },
+    {
+      "task_id": "T7",
+      "category": "Multi-Hop Cross-References",
+      "method": "Dense Vector bge-small (Top-15)",
+      "latency_ms": 4.84,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 2945,
+      "recall_per_1k_tokens": 34.0,
+      "missed": []
+    },
+    {
+      "task_id": "T7",
+      "category": "Multi-Hop Cross-References",
+      "method": "Hybrid BM25+Vector RRF (Top-5)",
+      "latency_ms": 14.38,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 970,
+      "recall_per_1k_tokens": 103.1,
+      "missed": []
+    },
+    {
+      "task_id": "T7",
+      "category": "Multi-Hop Cross-References",
+      "method": "Hybrid BM25+Vector RRF (Top-15)",
+      "latency_ms": 12.33,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 3066,
+      "recall_per_1k_tokens": 32.6,
+      "missed": []
+    },
+    {
+      "task_id": "T7",
+      "category": "Multi-Hop Cross-References",
+      "method": "Graph + MCP Auto-Routed (SQLite)",
+      "latency_ms": 5.98,
       "matched": 5,
       "total": 5,
       "recall_pct": 100.0,
@@ -661,10 +1852,46 @@
       "missed": []
     },
     {
-      "task_id": "T6",
+      "task_id": "T7",
+      "category": "Multi-Hop Cross-References",
+      "method": "Graph + MCP Oracle (SQLite)",
+      "latency_ms": 4.79,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 2274,
+      "recall_per_1k_tokens": 44.0,
+      "missed": []
+    },
+    {
+      "task_id": "T7",
+      "category": "Multi-Hop Cross-References",
+      "method": "Graph + MCP Auto-Routed (Neo4j)",
+      "latency_ms": 20.67,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 2263,
+      "recall_per_1k_tokens": 44.2,
+      "missed": []
+    },
+    {
+      "task_id": "T7",
+      "category": "Multi-Hop Cross-References",
+      "method": "Graph + MCP Oracle (Neo4j)",
+      "latency_ms": 19.77,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 2263,
+      "recall_per_1k_tokens": 44.2,
+      "missed": []
+    },
+    {
+      "task_id": "T7",
       "category": "Multi-Hop Cross-References",
       "method": "Raw PDF Scan (PyMuPDF)",
-      "latency_ms": 7.43,
+      "latency_ms": 8.07,
       "matched": 3,
       "total": 5,
       "recall_pct": 60.0,
@@ -676,10 +1903,10 @@
       ]
     },
     {
-      "task_id": "T7",
+      "task_id": "T8",
       "category": "Multi-Hop Cross-References",
       "method": "Chunk BM25 (Top-5)",
-      "latency_ms": 4.96,
+      "latency_ms": 5.37,
       "matched": 3,
       "total": 6,
       "recall_pct": 50.0,
@@ -692,10 +1919,10 @@
       ]
     },
     {
-      "task_id": "T7",
+      "task_id": "T8",
       "category": "Multi-Hop Cross-References",
       "method": "Chunk BM25 (Top-15)",
-      "latency_ms": 4.97,
+      "latency_ms": 5.68,
       "matched": 5,
       "total": 6,
       "recall_pct": 83.3,
@@ -706,10 +1933,70 @@
       ]
     },
     {
-      "task_id": "T7",
+      "task_id": "T8",
       "category": "Multi-Hop Cross-References",
-      "method": "Graph + MCP (SQLite)",
-      "latency_ms": 4.34,
+      "method": "Dense Vector bge-small (Top-5)",
+      "latency_ms": 4.78,
+      "matched": 2,
+      "total": 6,
+      "recall_pct": 33.3,
+      "tokens_est": 428,
+      "recall_per_1k_tokens": 77.9,
+      "missed": [
+        "bibliography",
+        "locate",
+        "query",
+        "counter"
+      ]
+    },
+    {
+      "task_id": "T8",
+      "category": "Multi-Hop Cross-References",
+      "method": "Dense Vector bge-small (Top-15)",
+      "latency_ms": 4.75,
+      "matched": 5,
+      "total": 6,
+      "recall_pct": 83.3,
+      "tokens_est": 1206,
+      "recall_per_1k_tokens": 69.1,
+      "missed": [
+        "bibliography"
+      ]
+    },
+    {
+      "task_id": "T8",
+      "category": "Multi-Hop Cross-References",
+      "method": "Hybrid BM25+Vector RRF (Top-5)",
+      "latency_ms": 12.04,
+      "matched": 4,
+      "total": 6,
+      "recall_pct": 66.7,
+      "tokens_est": 586,
+      "recall_per_1k_tokens": 113.8,
+      "missed": [
+        "bibliography",
+        "locate"
+      ]
+    },
+    {
+      "task_id": "T8",
+      "category": "Multi-Hop Cross-References",
+      "method": "Hybrid BM25+Vector RRF (Top-15)",
+      "latency_ms": 11.8,
+      "matched": 5,
+      "total": 6,
+      "recall_pct": 83.3,
+      "tokens_est": 1511,
+      "recall_per_1k_tokens": 55.2,
+      "missed": [
+        "bibliography"
+      ]
+    },
+    {
+      "task_id": "T8",
+      "category": "Multi-Hop Cross-References",
+      "method": "Graph + MCP Auto-Routed (SQLite)",
+      "latency_ms": 4.9,
       "matched": 6,
       "total": 6,
       "recall_pct": 100.0,
@@ -718,10 +2005,46 @@
       "missed": []
     },
     {
-      "task_id": "T7",
+      "task_id": "T8",
+      "category": "Multi-Hop Cross-References",
+      "method": "Graph + MCP Oracle (SQLite)",
+      "latency_ms": 5.18,
+      "matched": 6,
+      "total": 6,
+      "recall_pct": 100.0,
+      "tokens_est": 490,
+      "recall_per_1k_tokens": 204.1,
+      "missed": []
+    },
+    {
+      "task_id": "T8",
+      "category": "Multi-Hop Cross-References",
+      "method": "Graph + MCP Auto-Routed (Neo4j)",
+      "latency_ms": 9.95,
+      "matched": 6,
+      "total": 6,
+      "recall_pct": 100.0,
+      "tokens_est": 488,
+      "recall_per_1k_tokens": 204.9,
+      "missed": []
+    },
+    {
+      "task_id": "T8",
+      "category": "Multi-Hop Cross-References",
+      "method": "Graph + MCP Oracle (Neo4j)",
+      "latency_ms": 11.89,
+      "matched": 6,
+      "total": 6,
+      "recall_pct": 100.0,
+      "tokens_est": 488,
+      "recall_per_1k_tokens": 204.9,
+      "missed": []
+    },
+    {
+      "task_id": "T8",
       "category": "Multi-Hop Cross-References",
       "method": "Raw PDF Scan (PyMuPDF)",
-      "latency_ms": 4.91,
+      "latency_ms": 4.94,
       "matched": 1,
       "total": 6,
       "recall_pct": 16.7,
@@ -736,10 +2059,153 @@
       ]
     },
     {
-      "task_id": "T8",
+      "task_id": "T9",
+      "category": "Multi-Hop Cross-References",
+      "method": "Chunk BM25 (Top-5)",
+      "latency_ms": 4.68,
+      "matched": 4,
+      "total": 7,
+      "recall_pct": 57.1,
+      "tokens_est": 752,
+      "recall_per_1k_tokens": 76.0,
+      "missed": [
+        "outlined",
+        "placement",
+        "gap"
+      ]
+    },
+    {
+      "task_id": "T9",
+      "category": "Multi-Hop Cross-References",
+      "method": "Chunk BM25 (Top-15)",
+      "latency_ms": 4.5,
+      "matched": 7,
+      "total": 7,
+      "recall_pct": 100.0,
+      "tokens_est": 2525,
+      "recall_per_1k_tokens": 39.6,
+      "missed": []
+    },
+    {
+      "task_id": "T9",
+      "category": "Multi-Hop Cross-References",
+      "method": "Dense Vector bge-small (Top-5)",
+      "latency_ms": 5.4,
+      "matched": 7,
+      "total": 7,
+      "recall_pct": 100.0,
+      "tokens_est": 531,
+      "recall_per_1k_tokens": 188.3,
+      "missed": []
+    },
+    {
+      "task_id": "T9",
+      "category": "Multi-Hop Cross-References",
+      "method": "Dense Vector bge-small (Top-15)",
+      "latency_ms": 5.59,
+      "matched": 7,
+      "total": 7,
+      "recall_pct": 100.0,
+      "tokens_est": 1848,
+      "recall_per_1k_tokens": 54.1,
+      "missed": []
+    },
+    {
+      "task_id": "T9",
+      "category": "Multi-Hop Cross-References",
+      "method": "Hybrid BM25+Vector RRF (Top-5)",
+      "latency_ms": 10.6,
+      "matched": 7,
+      "total": 7,
+      "recall_pct": 100.0,
+      "tokens_est": 744,
+      "recall_per_1k_tokens": 134.4,
+      "missed": []
+    },
+    {
+      "task_id": "T9",
+      "category": "Multi-Hop Cross-References",
+      "method": "Hybrid BM25+Vector RRF (Top-15)",
+      "latency_ms": 10.9,
+      "matched": 7,
+      "total": 7,
+      "recall_pct": 100.0,
+      "tokens_est": 2479,
+      "recall_per_1k_tokens": 40.3,
+      "missed": []
+    },
+    {
+      "task_id": "T9",
+      "category": "Multi-Hop Cross-References",
+      "method": "Graph + MCP Auto-Routed (SQLite)",
+      "latency_ms": 5.15,
+      "matched": 7,
+      "total": 7,
+      "recall_pct": 100.0,
+      "tokens_est": 2514,
+      "recall_per_1k_tokens": 39.8,
+      "missed": []
+    },
+    {
+      "task_id": "T9",
+      "category": "Multi-Hop Cross-References",
+      "method": "Graph + MCP Oracle (SQLite)",
+      "latency_ms": 5.39,
+      "matched": 7,
+      "total": 7,
+      "recall_pct": 100.0,
+      "tokens_est": 2514,
+      "recall_per_1k_tokens": 39.8,
+      "missed": []
+    },
+    {
+      "task_id": "T9",
+      "category": "Multi-Hop Cross-References",
+      "method": "Graph + MCP Auto-Routed (Neo4j)",
+      "latency_ms": 18.12,
+      "matched": 7,
+      "total": 7,
+      "recall_pct": 100.0,
+      "tokens_est": 2507,
+      "recall_per_1k_tokens": 39.9,
+      "missed": []
+    },
+    {
+      "task_id": "T9",
+      "category": "Multi-Hop Cross-References",
+      "method": "Graph + MCP Oracle (Neo4j)",
+      "latency_ms": 17.07,
+      "matched": 7,
+      "total": 7,
+      "recall_pct": 100.0,
+      "tokens_est": 2507,
+      "recall_per_1k_tokens": 39.9,
+      "missed": []
+    },
+    {
+      "task_id": "T9",
+      "category": "Multi-Hop Cross-References",
+      "method": "Raw PDF Scan (PyMuPDF)",
+      "latency_ms": 6.99,
+      "matched": 1,
+      "total": 7,
+      "recall_pct": 14.3,
+      "tokens_est": 4724,
+      "recall_per_1k_tokens": 3.0,
+      "missed": [
+        "caption",
+        "supplement",
+        "numbering",
+        "outlined",
+        "placement",
+        "gap"
+      ]
+    },
+    {
+      "task_id": "T10",
       "category": "Narrative / Conceptual Search",
       "method": "Chunk BM25 (Top-5)",
-      "latency_ms": 4.77,
+      "latency_ms": 3.44,
       "matched": 4,
       "total": 6,
       "recall_pct": 66.7,
@@ -751,10 +2217,10 @@
       ]
     },
     {
-      "task_id": "T8",
+      "task_id": "T10",
       "category": "Narrative / Conceptual Search",
       "method": "Chunk BM25 (Top-15)",
-      "latency_ms": 4.45,
+      "latency_ms": 3.65,
       "matched": 6,
       "total": 6,
       "recall_pct": 100.0,
@@ -763,10 +2229,74 @@
       "missed": []
     },
     {
-      "task_id": "T8",
+      "task_id": "T10",
       "category": "Narrative / Conceptual Search",
-      "method": "Graph + MCP (SQLite)",
-      "latency_ms": 11.84,
+      "method": "Dense Vector bge-small (Top-5)",
+      "latency_ms": 4.37,
+      "matched": 5,
+      "total": 6,
+      "recall_pct": 83.3,
+      "tokens_est": 997,
+      "recall_per_1k_tokens": 83.6,
+      "missed": [
+        "where"
+      ]
+    },
+    {
+      "task_id": "T10",
+      "category": "Narrative / Conceptual Search",
+      "method": "Dense Vector bge-small (Top-15)",
+      "latency_ms": 4.39,
+      "matched": 6,
+      "total": 6,
+      "recall_pct": 100.0,
+      "tokens_est": 2894,
+      "recall_per_1k_tokens": 34.6,
+      "missed": []
+    },
+    {
+      "task_id": "T10",
+      "category": "Narrative / Conceptual Search",
+      "method": "Hybrid BM25+Vector RRF (Top-5)",
+      "latency_ms": 11.16,
+      "matched": 6,
+      "total": 6,
+      "recall_pct": 100.0,
+      "tokens_est": 997,
+      "recall_per_1k_tokens": 100.3,
+      "missed": []
+    },
+    {
+      "task_id": "T10",
+      "category": "Narrative / Conceptual Search",
+      "method": "Hybrid BM25+Vector RRF (Top-15)",
+      "latency_ms": 10.99,
+      "matched": 6,
+      "total": 6,
+      "recall_pct": 100.0,
+      "tokens_est": 2950,
+      "recall_per_1k_tokens": 33.9,
+      "missed": []
+    },
+    {
+      "task_id": "T10",
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP Auto-Routed (SQLite)",
+      "latency_ms": 13.3,
+      "matched": 5,
+      "total": 6,
+      "recall_pct": 83.3,
+      "tokens_est": 766,
+      "recall_per_1k_tokens": 108.8,
+      "missed": [
+        "where"
+      ]
+    },
+    {
+      "task_id": "T10",
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP Oracle (SQLite)",
+      "latency_ms": 11.35,
       "matched": 6,
       "total": 6,
       "recall_pct": 100.0,
@@ -775,10 +2305,34 @@
       "missed": []
     },
     {
-      "task_id": "T8",
+      "task_id": "T10",
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP Auto-Routed (Neo4j)",
+      "latency_ms": 15.25,
+      "matched": 6,
+      "total": 6,
+      "recall_pct": 100.0,
+      "tokens_est": 1683,
+      "recall_per_1k_tokens": 59.4,
+      "missed": []
+    },
+    {
+      "task_id": "T10",
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP Oracle (Neo4j)",
+      "latency_ms": 15.48,
+      "matched": 6,
+      "total": 6,
+      "recall_pct": 100.0,
+      "tokens_est": 1682,
+      "recall_per_1k_tokens": 59.5,
+      "missed": []
+    },
+    {
+      "task_id": "T10",
       "category": "Narrative / Conceptual Search",
       "method": "Raw PDF Scan (PyMuPDF)",
-      "latency_ms": 3.5,
+      "latency_ms": 3.86,
       "matched": 4,
       "total": 6,
       "recall_pct": 66.7,
@@ -790,10 +2344,10 @@
       ]
     },
     {
-      "task_id": "T9",
+      "task_id": "T11",
       "category": "Narrative / Conceptual Search",
       "method": "Chunk BM25 (Top-5)",
-      "latency_ms": 8.97,
+      "latency_ms": 9.14,
       "matched": 5,
       "total": 5,
       "recall_pct": 100.0,
@@ -802,10 +2356,10 @@
       "missed": []
     },
     {
-      "task_id": "T9",
+      "task_id": "T11",
       "category": "Narrative / Conceptual Search",
       "method": "Chunk BM25 (Top-15)",
-      "latency_ms": 8.5,
+      "latency_ms": 8.89,
       "matched": 5,
       "total": 5,
       "recall_pct": 100.0,
@@ -814,10 +2368,70 @@
       "missed": []
     },
     {
-      "task_id": "T9",
+      "task_id": "T11",
       "category": "Narrative / Conceptual Search",
-      "method": "Graph + MCP (SQLite)",
-      "latency_ms": 4.47,
+      "method": "Dense Vector bge-small (Top-5)",
+      "latency_ms": 5.65,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 497,
+      "recall_per_1k_tokens": 201.2,
+      "missed": []
+    },
+    {
+      "task_id": "T11",
+      "category": "Narrative / Conceptual Search",
+      "method": "Dense Vector bge-small (Top-15)",
+      "latency_ms": 5.21,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 702,
+      "recall_per_1k_tokens": 142.5,
+      "missed": []
+    },
+    {
+      "task_id": "T11",
+      "category": "Narrative / Conceptual Search",
+      "method": "Hybrid BM25+Vector RRF (Top-5)",
+      "latency_ms": 17.19,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 839,
+      "recall_per_1k_tokens": 119.2,
+      "missed": []
+    },
+    {
+      "task_id": "T11",
+      "category": "Narrative / Conceptual Search",
+      "method": "Hybrid BM25+Vector RRF (Top-15)",
+      "latency_ms": 18.23,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 2648,
+      "recall_per_1k_tokens": 37.8,
+      "missed": []
+    },
+    {
+      "task_id": "T11",
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP Auto-Routed (SQLite)",
+      "latency_ms": 21.3,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 2353,
+      "recall_per_1k_tokens": 42.5,
+      "missed": []
+    },
+    {
+      "task_id": "T11",
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP Oracle (SQLite)",
+      "latency_ms": 4.74,
       "matched": 5,
       "total": 5,
       "recall_pct": 100.0,
@@ -826,10 +2440,34 @@
       "missed": []
     },
     {
-      "task_id": "T9",
+      "task_id": "T11",
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP Auto-Routed (Neo4j)",
+      "latency_ms": 47.39,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 2974,
+      "recall_per_1k_tokens": 33.6,
+      "missed": []
+    },
+    {
+      "task_id": "T11",
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP Oracle (Neo4j)",
+      "latency_ms": 15.17,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 916,
+      "recall_per_1k_tokens": 109.2,
+      "missed": []
+    },
+    {
+      "task_id": "T11",
       "category": "Narrative / Conceptual Search",
       "method": "Raw PDF Scan (PyMuPDF)",
-      "latency_ms": 9.65,
+      "latency_ms": 10.05,
       "matched": 5,
       "total": 5,
       "recall_pct": 100.0,
@@ -838,10 +2476,10 @@
       "missed": []
     },
     {
-      "task_id": "T10",
+      "task_id": "T12",
       "category": "Narrative / Conceptual Search",
       "method": "Chunk BM25 (Top-5)",
-      "latency_ms": 6.46,
+      "latency_ms": 4.95,
       "matched": 5,
       "total": 5,
       "recall_pct": 100.0,
@@ -850,10 +2488,10 @@
       "missed": []
     },
     {
-      "task_id": "T10",
+      "task_id": "T12",
       "category": "Narrative / Conceptual Search",
       "method": "Chunk BM25 (Top-15)",
-      "latency_ms": 6.47,
+      "latency_ms": 5.88,
       "matched": 5,
       "total": 5,
       "recall_pct": 100.0,
@@ -862,10 +2500,70 @@
       "missed": []
     },
     {
-      "task_id": "T10",
+      "task_id": "T12",
       "category": "Narrative / Conceptual Search",
-      "method": "Graph + MCP (SQLite)",
-      "latency_ms": 9.33,
+      "method": "Dense Vector bge-small (Top-5)",
+      "latency_ms": 4.36,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 712,
+      "recall_per_1k_tokens": 140.4,
+      "missed": []
+    },
+    {
+      "task_id": "T12",
+      "category": "Narrative / Conceptual Search",
+      "method": "Dense Vector bge-small (Top-15)",
+      "latency_ms": 4.66,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 2238,
+      "recall_per_1k_tokens": 44.7,
+      "missed": []
+    },
+    {
+      "task_id": "T12",
+      "category": "Narrative / Conceptual Search",
+      "method": "Hybrid BM25+Vector RRF (Top-5)",
+      "latency_ms": 12.8,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 689,
+      "recall_per_1k_tokens": 145.1,
+      "missed": []
+    },
+    {
+      "task_id": "T12",
+      "category": "Narrative / Conceptual Search",
+      "method": "Hybrid BM25+Vector RRF (Top-15)",
+      "latency_ms": 13.58,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 2130,
+      "recall_per_1k_tokens": 46.9,
+      "missed": []
+    },
+    {
+      "task_id": "T12",
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP Auto-Routed (SQLite)",
+      "latency_ms": 17.61,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 1104,
+      "recall_per_1k_tokens": 90.6,
+      "missed": []
+    },
+    {
+      "task_id": "T12",
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP Oracle (SQLite)",
+      "latency_ms": 9.02,
       "matched": 5,
       "total": 5,
       "recall_pct": 100.0,
@@ -874,10 +2572,34 @@
       "missed": []
     },
     {
-      "task_id": "T10",
+      "task_id": "T12",
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP Auto-Routed (Neo4j)",
+      "latency_ms": 49.27,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 2462,
+      "recall_per_1k_tokens": 40.6,
+      "missed": []
+    },
+    {
+      "task_id": "T12",
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP Oracle (Neo4j)",
+      "latency_ms": 26.37,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 2388,
+      "recall_per_1k_tokens": 41.9,
+      "missed": []
+    },
+    {
+      "task_id": "T12",
       "category": "Narrative / Conceptual Search",
       "method": "Raw PDF Scan (PyMuPDF)",
-      "latency_ms": 7.52,
+      "latency_ms": 8.23,
       "matched": 5,
       "total": 5,
       "recall_pct": 100.0,

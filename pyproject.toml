@@ -20,6 +20,9 @@ dependencies = [
 dev = [
     "pytest>=8.0.0",
 ]
+bench = [
+    "fastembed>=0.5.0",
+]
 
 [project.scripts]
 typst-extract = "typst_docs_neo4j.extract:main"

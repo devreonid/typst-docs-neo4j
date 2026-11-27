@@ -139,6 +139,14 @@ def test_benchmark_artifacts_and_advantage() -> None:
     assert res_path.exists() and md_path.exists()
     data = json.loads(res_path.read_text(encoding="utf-8"))
     by_method = {row["method"]: row for row in data["summary"]}
-    assert by_method["Graph + MCP (SQLite)"]["avg_recall_pct"] == 100.0
-    assert by_method["Graph + MCP (SQLite)"]["avg_recall_pct"] > by_method["Chunk BM25 (Top-5)"]["avg_recall_pct"]
-    assert by_method["Graph + MCP (SQLite)"]["avg_recall_pct"] > by_method["Chunk BM25 (Top-15)"]["avg_recall_pct"]
+    assert by_method["Graph + MCP Oracle (SQLite)"]["avg_recall_pct"] == 100.0
+    assert by_method["Graph + MCP Auto-Routed (SQLite)"]["avg_recall_pct"] >= 95.0
+    for baseline in (
+        "Chunk BM25 (Top-5)",
+        "Chunk BM25 (Top-15)",
+        "Dense Vector bge-small (Top-5)",
+        "Dense Vector bge-small (Top-15)",
+        "Hybrid BM25+Vector RRF (Top-5)",
+        "Hybrid BM25+Vector RRF (Top-15)",
+    ):
+        assert by_method["Graph + MCP Auto-Routed (SQLite)"]["avg_recall_pct"] > by_method[baseline]["avg_recall_pct"]
