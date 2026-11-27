@@ -1,0 +1,889 @@
+{
+  "metadata": {
+    "typst_version": "0.15.1",
+    "tasks": 10,
+    "runs_per_task": 5,
+    "bm25_chunks": 3188,
+    "chunk_size_chars": 1000,
+    "chunk_overlap_chars": 200,
+    "pdf_included": "typst-documentation.pdf",
+    "neo4j_included": false
+  },
+  "summary": [
+    {
+      "method": "Chunk BM25 (Top-5)",
+      "avg_recall_pct": 44.5,
+      "perfect_tasks": "2/10",
+      "avg_tokens": 829,
+      "avg_recall_per_1k_tokens": 55.9,
+      "median_latency_ms": 5.69
+    },
+    {
+      "method": "Chunk BM25 (Top-15)",
+      "avg_recall_pct": 63.5,
+      "perfect_tasks": "3/10",
+      "avg_tokens": 2539,
+      "avg_recall_per_1k_tokens": 25.3,
+      "median_latency_ms": 5.72
+    },
+    {
+      "method": "Graph + MCP (SQLite)",
+      "avg_recall_pct": 100.0,
+      "perfect_tasks": "10/10",
+      "avg_tokens": 1792,
+      "avg_recall_per_1k_tokens": 74.2,
+      "median_latency_ms": 4.82
+    },
+    {
+      "method": "Raw PDF Scan (PyMuPDF)",
+      "avg_recall_pct": 47.0,
+      "perfect_tasks": "2/10",
+      "avg_tokens": 4156,
+      "avg_recall_per_1k_tokens": 11.8,
+      "median_latency_ms": 6.88
+    }
+  ],
+  "category_summary": [
+    {
+      "category": "Symbol & Parameter Completeness",
+      "method": "Chunk BM25 (Top-5)",
+      "avg_recall_pct": 18.5,
+      "avg_tokens": 840,
+      "median_latency_ms": 8.12
+    },
+    {
+      "category": "Symbol & Parameter Completeness",
+      "method": "Chunk BM25 (Top-15)",
+      "avg_recall_pct": 33.3,
+      "avg_tokens": 2602,
+      "median_latency_ms": 8.13
+    },
+    {
+      "category": "Symbol & Parameter Completeness",
+      "method": "Graph + MCP (SQLite)",
+      "avg_recall_pct": 100.0,
+      "avg_tokens": 1817,
+      "median_latency_ms": 4.46
+    },
+    {
+      "category": "Symbol & Parameter Completeness",
+      "method": "Raw PDF Scan (PyMuPDF)",
+      "avg_recall_pct": 25.9,
+      "avg_tokens": 4304,
+      "median_latency_ms": 8.41
+    },
+    {
+      "category": "Type-System & Method Enumeration",
+      "method": "Chunk BM25 (Top-5)",
+      "avg_recall_pct": 17.0,
+      "avg_tokens": 907,
+      "median_latency_ms": 5.66
+    },
+    {
+      "category": "Type-System & Method Enumeration",
+      "method": "Chunk BM25 (Top-15)",
+      "avg_recall_pct": 34.9,
+      "avg_tokens": 2565,
+      "median_latency_ms": 5.66
+    },
+    {
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP (SQLite)",
+      "avg_recall_pct": 100.0,
+      "avg_tokens": 2163,
+      "median_latency_ms": 4.68
+    },
+    {
+      "category": "Type-System & Method Enumeration",
+      "method": "Raw PDF Scan (PyMuPDF)",
+      "avg_recall_pct": 25.0,
+      "avg_tokens": 4288,
+      "median_latency_ms": 5.84
+    },
+    {
+      "category": "Multi-Hop Cross-References",
+      "method": "Chunk BM25 (Top-5)",
+      "avg_recall_pct": 45.0,
+      "avg_tokens": 568,
+      "median_latency_ms": 5.33
+    },
+    {
+      "category": "Multi-Hop Cross-References",
+      "method": "Chunk BM25 (Top-15)",
+      "avg_recall_pct": 81.7,
+      "avg_tokens": 2248,
+      "median_latency_ms": 5.23
+    },
+    {
+      "category": "Multi-Hop Cross-References",
+      "method": "Graph + MCP (SQLite)",
+      "avg_recall_pct": 100.0,
+      "avg_tokens": 1382,
+      "median_latency_ms": 4.65
+    },
+    {
+      "category": "Multi-Hop Cross-References",
+      "method": "Raw PDF Scan (PyMuPDF)",
+      "avg_recall_pct": 38.4,
+      "avg_tokens": 4358,
+      "median_latency_ms": 6.17
+    },
+    {
+      "category": "Narrative / Conceptual Search",
+      "method": "Chunk BM25 (Top-5)",
+      "avg_recall_pct": 88.9,
+      "avg_tokens": 919,
+      "median_latency_ms": 6.46
+    },
+    {
+      "category": "Narrative / Conceptual Search",
+      "method": "Chunk BM25 (Top-15)",
+      "avg_recall_pct": 100.0,
+      "avg_tokens": 2664,
+      "median_latency_ms": 6.47
+    },
+    {
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP (SQLite)",
+      "avg_recall_pct": 100.0,
+      "avg_tokens": 1677,
+      "median_latency_ms": 9.33
+    },
+    {
+      "category": "Narrative / Conceptual Search",
+      "method": "Raw PDF Scan (PyMuPDF)",
+      "avg_recall_pct": 88.9,
+      "avg_tokens": 3790,
+      "median_latency_ms": 7.52
+    }
+  ],
+  "per_task": [
+    {
+      "task_id": "T1",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Chunk BM25 (Top-5)",
+      "latency_ms": 7.94,
+      "matched": 2,
+      "total": 9,
+      "recall_pct": 22.2,
+      "tokens_est": 655,
+      "recall_per_1k_tokens": 33.9,
+      "missed": [
+        "depth",
+        "offset",
+        "supplement",
+        "outlined",
+        "bookmarked",
+        "hanging-indent",
+        "body"
+      ]
+    },
+    {
+      "task_id": "T1",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Chunk BM25 (Top-15)",
+      "latency_ms": 7.86,
+      "matched": 4,
+      "total": 9,
+      "recall_pct": 44.4,
+      "tokens_est": 2298,
+      "recall_per_1k_tokens": 19.3,
+      "missed": [
+        "offset",
+        "supplement",
+        "outlined",
+        "bookmarked",
+        "body"
+      ]
+    },
+    {
+      "task_id": "T1",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Graph + MCP (SQLite)",
+      "latency_ms": 5.14,
+      "matched": 9,
+      "total": 9,
+      "recall_pct": 100.0,
+      "tokens_est": 2022,
+      "recall_per_1k_tokens": 49.5,
+      "missed": []
+    },
+    {
+      "task_id": "T1",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Raw PDF Scan (PyMuPDF)",
+      "latency_ms": 8.39,
+      "matched": 3,
+      "total": 9,
+      "recall_pct": 33.3,
+      "tokens_est": 4674,
+      "recall_per_1k_tokens": 7.1,
+      "missed": [
+        "depth",
+        "offset",
+        "supplement",
+        "outlined",
+        "bookmarked",
+        "hanging-indent"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Chunk BM25 (Top-5)",
+      "latency_ms": 8.29,
+      "matched": 4,
+      "total": 27,
+      "recall_pct": 14.8,
+      "tokens_est": 1024,
+      "recall_per_1k_tokens": 14.5,
+      "missed": [
+        "fallback",
+        "weight",
+        "stretch",
+        "fill",
+        "stroke",
+        "tracking",
+        "baseline",
+        "overhang",
+        "lang",
+        "region",
+        "script",
+        "dir",
+        "hyphenate",
+        "kerning",
+        "alternates",
+        "stylistic-set",
+        "ligatures",
+        "number-type",
+        "number-width",
+        "slashed-zero",
+        "fractions",
+        "features",
+        "variations"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Chunk BM25 (Top-15)",
+      "latency_ms": 8.41,
+      "matched": 6,
+      "total": 27,
+      "recall_pct": 22.2,
+      "tokens_est": 2905,
+      "recall_per_1k_tokens": 7.6,
+      "missed": [
+        "fallback",
+        "weight",
+        "stretch",
+        "tracking",
+        "baseline",
+        "overhang",
+        "lang",
+        "region",
+        "script",
+        "dir",
+        "hyphenate",
+        "kerning",
+        "alternates",
+        "stylistic-set",
+        "ligatures",
+        "number-type",
+        "number-width",
+        "slashed-zero",
+        "fractions",
+        "features",
+        "variations"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Graph + MCP (SQLite)",
+      "latency_ms": 3.79,
+      "matched": 27,
+      "total": 27,
+      "recall_pct": 100.0,
+      "tokens_est": 1612,
+      "recall_per_1k_tokens": 62.0,
+      "missed": []
+    },
+    {
+      "task_id": "T2",
+      "category": "Symbol & Parameter Completeness",
+      "method": "Raw PDF Scan (PyMuPDF)",
+      "latency_ms": 8.43,
+      "matched": 5,
+      "total": 27,
+      "recall_pct": 18.5,
+      "tokens_est": 3933,
+      "recall_per_1k_tokens": 4.7,
+      "missed": [
+        "font",
+        "fallback",
+        "weight",
+        "stretch",
+        "fill",
+        "stroke",
+        "tracking",
+        "baseline",
+        "overhang",
+        "region",
+        "script",
+        "dir",
+        "hyphenate",
+        "kerning",
+        "alternates",
+        "stylistic-set",
+        "ligatures",
+        "number-type",
+        "number-width",
+        "slashed-zero",
+        "fractions",
+        "variations"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "category": "Type-System & Method Enumeration",
+      "method": "Chunk BM25 (Top-5)",
+      "latency_ms": 5.46,
+      "matched": 2,
+      "total": 14,
+      "recall_pct": 14.3,
+      "tokens_est": 970,
+      "recall_per_1k_tokens": 14.7,
+      "missed": [
+        "block",
+        "box",
+        "circle",
+        "curve",
+        "ellipse",
+        "grid",
+        "highlight",
+        "page",
+        "polygon",
+        "rect",
+        "square",
+        "table"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "category": "Type-System & Method Enumeration",
+      "method": "Chunk BM25 (Top-15)",
+      "latency_ms": 5.66,
+      "matched": 6,
+      "total": 14,
+      "recall_pct": 42.9,
+      "tokens_est": 2729,
+      "recall_per_1k_tokens": 15.7,
+      "missed": [
+        "box",
+        "curve",
+        "ellipse",
+        "grid",
+        "highlight",
+        "polygon",
+        "square",
+        "table"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP (SQLite)",
+      "latency_ms": 4.68,
+      "matched": 14,
+      "total": 14,
+      "recall_pct": 100.0,
+      "tokens_est": 1776,
+      "recall_per_1k_tokens": 56.3,
+      "missed": []
+    },
+    {
+      "task_id": "T3",
+      "category": "Type-System & Method Enumeration",
+      "method": "Raw PDF Scan (PyMuPDF)",
+      "latency_ms": 5.84,
+      "matched": 5,
+      "total": 14,
+      "recall_pct": 35.7,
+      "tokens_est": 4195,
+      "recall_per_1k_tokens": 8.5,
+      "missed": [
+        "box",
+        "circle",
+        "curve",
+        "ellipse",
+        "grid",
+        "highlight",
+        "polygon",
+        "rect",
+        "square"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "category": "Type-System & Method Enumeration",
+      "method": "Chunk BM25 (Top-5)",
+      "latency_ms": 5.66,
+      "matched": 2,
+      "total": 17,
+      "recall_pct": 11.8,
+      "tokens_est": 777,
+      "recall_per_1k_tokens": 15.1,
+      "missed": [
+        "hsl",
+        "hsv",
+        "linear-rgb",
+        "mix",
+        "oklab",
+        "oklch",
+        "rgb",
+        "darken",
+        "desaturate",
+        "lighten",
+        "opacify",
+        "rotate",
+        "saturate",
+        "transparentize",
+        "sample"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "category": "Type-System & Method Enumeration",
+      "method": "Chunk BM25 (Top-15)",
+      "latency_ms": 5.78,
+      "matched": 2,
+      "total": 17,
+      "recall_pct": 11.8,
+      "tokens_est": 2460,
+      "recall_per_1k_tokens": 4.8,
+      "missed": [
+        "hsl",
+        "hsv",
+        "linear-rgb",
+        "mix",
+        "oklab",
+        "oklch",
+        "rgb",
+        "darken",
+        "desaturate",
+        "lighten",
+        "opacify",
+        "rotate",
+        "saturate",
+        "transparentize",
+        "sample"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP (SQLite)",
+      "latency_ms": 3.97,
+      "matched": 17,
+      "total": 17,
+      "recall_pct": 100.0,
+      "tokens_est": 1126,
+      "recall_per_1k_tokens": 88.8,
+      "missed": []
+    },
+    {
+      "task_id": "T4",
+      "category": "Type-System & Method Enumeration",
+      "method": "Raw PDF Scan (PyMuPDF)",
+      "latency_ms": 5.66,
+      "matched": 1,
+      "total": 17,
+      "recall_pct": 5.9,
+      "tokens_est": 4062,
+      "recall_per_1k_tokens": 1.4,
+      "missed": [
+        "cmyk",
+        "hsl",
+        "hsv",
+        "linear-rgb",
+        "luma",
+        "mix",
+        "oklab",
+        "oklch",
+        "darken",
+        "desaturate",
+        "lighten",
+        "opacify",
+        "rotate",
+        "saturate",
+        "transparentize",
+        "sample"
+      ]
+    },
+    {
+      "task_id": "T5",
+      "category": "Type-System & Method Enumeration",
+      "method": "Chunk BM25 (Top-5)",
+      "latency_ms": 5.69,
+      "matched": 6,
+      "total": 24,
+      "recall_pct": 25.0,
+      "tokens_est": 974,
+      "recall_per_1k_tokens": 25.7,
+      "missed": [
+        "last",
+        "pop",
+        "remove",
+        "slice",
+        "contains",
+        "find",
+        "position",
+        "any",
+        "filter",
+        "map",
+        "enumerate",
+        "zip",
+        "fold",
+        "rev",
+        "join",
+        "flatten",
+        "sorted",
+        "dedup"
+      ]
+    },
+    {
+      "task_id": "T5",
+      "category": "Type-System & Method Enumeration",
+      "method": "Chunk BM25 (Top-15)",
+      "latency_ms": 5.56,
+      "matched": 12,
+      "total": 24,
+      "recall_pct": 50.0,
+      "tokens_est": 2507,
+      "recall_per_1k_tokens": 19.9,
+      "missed": [
+        "remove",
+        "contains",
+        "find",
+        "position",
+        "any",
+        "filter",
+        "enumerate",
+        "zip",
+        "fold",
+        "rev",
+        "sorted",
+        "dedup"
+      ]
+    },
+    {
+      "task_id": "T5",
+      "category": "Type-System & Method Enumeration",
+      "method": "Graph + MCP (SQLite)",
+      "latency_ms": 5.86,
+      "matched": 24,
+      "total": 24,
+      "recall_pct": 100.0,
+      "tokens_est": 3587,
+      "recall_per_1k_tokens": 27.9,
+      "missed": []
+    },
+    {
+      "task_id": "T5",
+      "category": "Type-System & Method Enumeration",
+      "method": "Raw PDF Scan (PyMuPDF)",
+      "latency_ms": 6.33,
+      "matched": 8,
+      "total": 24,
+      "recall_pct": 33.3,
+      "tokens_est": 4606,
+      "recall_per_1k_tokens": 7.2,
+      "missed": [
+        "len",
+        "push",
+        "pop",
+        "insert",
+        "remove",
+        "slice",
+        "filter",
+        "map",
+        "enumerate",
+        "zip",
+        "fold",
+        "rev",
+        "join",
+        "flatten",
+        "sorted",
+        "dedup"
+      ]
+    },
+    {
+      "task_id": "T6",
+      "category": "Multi-Hop Cross-References",
+      "method": "Chunk BM25 (Top-5)",
+      "latency_ms": 5.69,
+      "matched": 2,
+      "total": 5,
+      "recall_pct": 40.0,
+      "tokens_est": 610,
+      "recall_per_1k_tokens": 65.6,
+      "missed": [
+        "title",
+        "outline",
+        "block"
+      ]
+    },
+    {
+      "task_id": "T6",
+      "category": "Multi-Hop Cross-References",
+      "method": "Chunk BM25 (Top-15)",
+      "latency_ms": 5.49,
+      "matched": 4,
+      "total": 5,
+      "recall_pct": 80.0,
+      "tokens_est": 2338,
+      "recall_per_1k_tokens": 34.2,
+      "missed": [
+        "outline"
+      ]
+    },
+    {
+      "task_id": "T6",
+      "category": "Multi-Hop Cross-References",
+      "method": "Graph + MCP (SQLite)",
+      "latency_ms": 4.97,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 2274,
+      "recall_per_1k_tokens": 44.0,
+      "missed": []
+    },
+    {
+      "task_id": "T6",
+      "category": "Multi-Hop Cross-References",
+      "method": "Raw PDF Scan (PyMuPDF)",
+      "latency_ms": 7.43,
+      "matched": 3,
+      "total": 5,
+      "recall_pct": 60.0,
+      "tokens_est": 5075,
+      "recall_per_1k_tokens": 11.8,
+      "missed": [
+        "block",
+        "Show rules"
+      ]
+    },
+    {
+      "task_id": "T7",
+      "category": "Multi-Hop Cross-References",
+      "method": "Chunk BM25 (Top-5)",
+      "latency_ms": 4.96,
+      "matched": 3,
+      "total": 6,
+      "recall_pct": 50.0,
+      "tokens_est": 526,
+      "recall_per_1k_tokens": 95.1,
+      "missed": [
+        "bibliography",
+        "locate",
+        "counter"
+      ]
+    },
+    {
+      "task_id": "T7",
+      "category": "Multi-Hop Cross-References",
+      "method": "Chunk BM25 (Top-15)",
+      "latency_ms": 4.97,
+      "matched": 5,
+      "total": 6,
+      "recall_pct": 83.3,
+      "tokens_est": 2158,
+      "recall_per_1k_tokens": 38.6,
+      "missed": [
+        "locate"
+      ]
+    },
+    {
+      "task_id": "T7",
+      "category": "Multi-Hop Cross-References",
+      "method": "Graph + MCP (SQLite)",
+      "latency_ms": 4.34,
+      "matched": 6,
+      "total": 6,
+      "recall_pct": 100.0,
+      "tokens_est": 490,
+      "recall_per_1k_tokens": 204.1,
+      "missed": []
+    },
+    {
+      "task_id": "T7",
+      "category": "Multi-Hop Cross-References",
+      "method": "Raw PDF Scan (PyMuPDF)",
+      "latency_ms": 4.91,
+      "matched": 1,
+      "total": 6,
+      "recall_pct": 16.7,
+      "tokens_est": 3642,
+      "recall_per_1k_tokens": 4.6,
+      "missed": [
+        "bibliography",
+        "outline",
+        "locate",
+        "query",
+        "counter"
+      ]
+    },
+    {
+      "task_id": "T8",
+      "category": "Narrative / Conceptual Search",
+      "method": "Chunk BM25 (Top-5)",
+      "latency_ms": 4.77,
+      "matched": 4,
+      "total": 6,
+      "recall_pct": 66.7,
+      "tokens_est": 997,
+      "recall_per_1k_tokens": 66.9,
+      "missed": [
+        "3.2.2",
+        "selector"
+      ]
+    },
+    {
+      "task_id": "T8",
+      "category": "Narrative / Conceptual Search",
+      "method": "Chunk BM25 (Top-15)",
+      "latency_ms": 4.45,
+      "matched": 6,
+      "total": 6,
+      "recall_pct": 100.0,
+      "tokens_est": 2706,
+      "recall_per_1k_tokens": 37.0,
+      "missed": []
+    },
+    {
+      "task_id": "T8",
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP (SQLite)",
+      "latency_ms": 11.84,
+      "matched": 6,
+      "total": 6,
+      "recall_pct": 100.0,
+      "tokens_est": 1663,
+      "recall_per_1k_tokens": 60.1,
+      "missed": []
+    },
+    {
+      "task_id": "T8",
+      "category": "Narrative / Conceptual Search",
+      "method": "Raw PDF Scan (PyMuPDF)",
+      "latency_ms": 3.5,
+      "matched": 4,
+      "total": 6,
+      "recall_pct": 66.7,
+      "tokens_est": 3828,
+      "recall_per_1k_tokens": 17.4,
+      "missed": [
+        "3.2.2",
+        "selector"
+      ]
+    },
+    {
+      "task_id": "T9",
+      "category": "Narrative / Conceptual Search",
+      "method": "Chunk BM25 (Top-5)",
+      "latency_ms": 8.97,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 839,
+      "recall_per_1k_tokens": 119.2,
+      "missed": []
+    },
+    {
+      "task_id": "T9",
+      "category": "Narrative / Conceptual Search",
+      "method": "Chunk BM25 (Top-15)",
+      "latency_ms": 8.5,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 2725,
+      "recall_per_1k_tokens": 36.7,
+      "missed": []
+    },
+    {
+      "task_id": "T9",
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP (SQLite)",
+      "latency_ms": 4.47,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 924,
+      "recall_per_1k_tokens": 108.2,
+      "missed": []
+    },
+    {
+      "task_id": "T9",
+      "category": "Narrative / Conceptual Search",
+      "method": "Raw PDF Scan (PyMuPDF)",
+      "latency_ms": 9.65,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 4553,
+      "recall_per_1k_tokens": 22.0,
+      "missed": []
+    },
+    {
+      "task_id": "T10",
+      "category": "Narrative / Conceptual Search",
+      "method": "Chunk BM25 (Top-5)",
+      "latency_ms": 6.46,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 921,
+      "recall_per_1k_tokens": 108.6,
+      "missed": []
+    },
+    {
+      "task_id": "T10",
+      "category": "Narrative / Conceptual Search",
+      "method": "Chunk BM25 (Top-15)",
+      "latency_ms": 6.47,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 2562,
+      "recall_per_1k_tokens": 39.0,
+      "missed": []
+    },
+    {
+      "task_id": "T10",
+      "category": "Narrative / Conceptual Search",
+      "method": "Graph + MCP (SQLite)",
+      "latency_ms": 9.33,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 2445,
+      "recall_per_1k_tokens": 40.9,
+      "missed": []
+    },
+    {
+      "task_id": "T10",
+      "category": "Narrative / Conceptual Search",
+      "method": "Raw PDF Scan (PyMuPDF)",
+      "latency_ms": 7.52,
+      "matched": 5,
+      "total": 5,
+      "recall_pct": 100.0,
+      "tokens_est": 2989,
+      "recall_per_1k_tokens": 33.5,
+      "missed": []
+    }
+  ]
+}

@@ -129,3 +129,16 @@ def test_mcp_server_tools() -> None:
         await mcp_server.mcp.call_tool("get_symbol_context", {"symbol": "heading", "include_content": False})
 
     asyncio.run(_run())
+
+
+def test_benchmark_artifacts_and_advantage() -> None:
+    import json
+
+    res_path = REPO_ROOT / "benchmarks" / "results.json"
+    md_path = REPO_ROOT / "benchmarks" / "RESULTS.md"
+    assert res_path.exists() and md_path.exists()
+    data = json.loads(res_path.read_text(encoding="utf-8"))
+    by_method = {row["method"]: row for row in data["summary"]}
+    assert by_method["Graph + MCP (SQLite)"]["avg_recall_pct"] == 100.0
+    assert by_method["Graph + MCP (SQLite)"]["avg_recall_pct"] > by_method["Chunk BM25 (Top-5)"]["avg_recall_pct"]
+    assert by_method["Graph + MCP (SQLite)"]["avg_recall_pct"] > by_method["Chunk BM25 (Top-15)"]["avg_recall_pct"]

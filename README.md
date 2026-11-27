@@ -13,6 +13,22 @@ By parsing the official Typst documentation PDF deterministically (no LLM extrac
 - Traverse `Element -> Parameter -> Type` to find every component that accepts `gradient` or every parameter configurable via `#set`.
 - Combine **Full-Text Search** entry points with **1–2 hop graph traversal** (`REFERENCES`, `ACCEPTS_TYPE`, `RETURNS_TYPE`, `HAS_METHOD`, `DEFINES`) to feed AI assistants compact, accurate API context.
 
+### Empirical Benchmark ("Why This Exists")
+
+Measured across **10 real Typst 0.15.1 tasks** (parameter completeness, inverse type-system enumeration, multi-hop cross-references, and narrative search controls) against standard overlapping-chunk BM25 RAG (`3,188` 1000-char chunks) and raw PyMuPDF PDF scanning:
+
+| Method | Avg Recall | 100% Recall Tasks | Avg Context Tokens | Recall / 1K Tokens | Median Latency |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| **Chunk BM25 (Top-5)** | 44.5% | 2/10 | 829 | 55.9 | 5.69 ms |
+| **Chunk BM25 (Top-15)** | 63.5% | 3/10 | 2,539 | 25.3 | 5.72 ms |
+| **Raw PDF Scan (PyMuPDF)** | 47.0% | 2/10 | 4,156 | 11.8 | 6.88 ms |
+| **Graph + MCP (SQLite)** | **100.0%** | **10/10** | **1,792** | **74.2** | **4.82 ms** |
+
+- On **Symbol & Parameter Completeness** (`heading`, `text`) and **Type-System Enumeration** (`gradient` acceptors, `color` returners, `array` methods), Chunk BM25 Top-5 scores **17.0%–18.5%** recall and Top-15 scores **33.3%–34.9%**, while **Graph + MCP achieves 100.0%** with fewer tokens than Top-15.
+- On **Narrative / Conceptual Search** (e.g., *how `show` rules work*), BM25 is competitive (`88.9%–100.0%`), validating why `typst-mcp` uses **Hybrid GraphRAG** (FTS5/Neo4j Full-Text entry + deterministic graph traversal).
+
+See full breakdown in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md) or reproduce locally with `uv run python benchmarks/run_benchmark.py`.
+
 ---
 
 ## Graph Schema
