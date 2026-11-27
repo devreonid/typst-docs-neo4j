@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "typst-docs-neo4j"
+version = "0.1.0"
+description = "Typst 0.15.1 Documentation Knowledge Graph for Neo4j & SQLite FTS5 with a local MCP Server"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+keywords = ["typst", "neo4j", "knowledge-graph", "graphrag", "mcp", "documentation"]
+dependencies = [
+    "pymupdf>=1.24.0",
+    "neo4j>=5.20.0",
+    "mcp>=2.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+typst-extract = "typst_docs_neo4j.extract:main"
+typst-load-neo4j = "typst_docs_neo4j.load_neo4j:main"
+typst-mcp = "typst_docs_neo4j.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/typst_docs_neo4j"]

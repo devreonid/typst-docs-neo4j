@@ -1,0 +1,21 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# Source PDFs & duplicate JSON export (keep data/typst_graph.db & data/neo4j/* tracked)
+*.pdf
+data/typst_graph.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db

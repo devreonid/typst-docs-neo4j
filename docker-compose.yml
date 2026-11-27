@@ -1,0 +1,18 @@
+services:
+  neo4j:
+    image: neo4j:5-community
+    container_name: typst-docs-neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      - NEO4J_AUTH=${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD:-typstgraph123}
+      - NEO4J_server_memory_heap_initial__size=512m
+      - NEO4J_server_memory_heap_max__size=1G
+    volumes:
+      - neo4j_data:/data
+      - ./data/neo4j:/var/lib/neo4j/import:ro
+    restart: unless-stopped
+
+volumes:
+  neo4j_data:
