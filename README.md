@@ -13,7 +13,7 @@ By parsing the official Typst documentation PDF deterministically (no LLM extrac
 - Traverse `Element -> Parameter -> Type` to find every component that accepts `gradient` or every parameter configurable via `#set`.
 - Combine **Full-Text Search** entry points with **1–2 hop graph traversal** (`REFERENCES`, `ACCEPTS_TYPE`, `RETURNS_TYPE`, `HAS_METHOD`, `DEFINES`) to feed AI assistants compact, accurate API context.
 
-### Empirical Benchmark ("Why This Exists")
+### Benchmarks
 
 Measured across **10 real Typst 0.15.1 tasks** (parameter completeness, inverse type-system enumeration, multi-hop cross-references, and narrative search controls) against standard overlapping-chunk BM25 RAG (`3,188` 1000-char chunks) and raw PyMuPDF PDF scanning:
 
